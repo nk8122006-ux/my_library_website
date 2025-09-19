@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="min-h-screen flex justify-center items-center bg-gray-100 grid">
+    <div>
+        <h1 class="text-4xl font-bold text-center">Sign in to your account</h1>
+        <h1 class="text-center mb-8">Or <a href="#" class="text-blue-600"> Create an account</a></h1>
+        <div class="max-w-md bg-white rounded-lg p-4">
+            <form action=""class="bg-blue-100">
+                <label for="email" class="block mb-2 font-semibold">Email address</label>
+                <input type="email" class="w-full rounded px-4 py-2 border border-black mb-4" name="emai" id="email"
+                    placeholder="Enter your email address" required class="">
+
+                <label for="password" class="block mb-2 font-semibold">Password</label>
+                <input type="password" class="w-full rounded px-4 py-2 border border-black mb-4" name="password" id="password"
+                    placeholder="Enter your password" required class="">
+
+                <div class="flex justify-between mb-5 px-3">
+                    <input type="checkbox" name="checkbox" id="checkbox" value="Reminder me">Reminder me
+                    <a href="#" class="text-blue-600">Forgot your password ?</a>
+                </div>
+
+                <button class="bg-blue-500 px-4 py-2 rounded-lg w-full text-white hover:bg-blue-700 mb-4">Sign in</button>
+
+                <div class="text-center">Or <a href="#" class="text-blue-600">Continue with</a></div>
+
+                <div class="flex justify-between mt-6">
+                    <a href="#" class="px-6 py-2 rounded"><i class="fa-brands fa-square-facebook"></i></a>
+                    <a href="#" class="px-6 py-2 rounded "><i class="fa-brands fa-square-x-twitter"></i></a>
+                    <a href="#" class="px-6 py-2 rounded  "><i class="fa-brands fa-github"></i></a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,435 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title><!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --glass: rgba(255, 255, 255, 0.08);
+      --accent: #0d6efd;
+      --soft: rgba(0, 0, 0, 0.06);
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* Global background and section spacing */
+    header.hero {
+      background: linear-gradient(120deg, #0f172a 0%, #071030 50%, #09213a 100%), url('https://picsum.photos/seed/librarybg/1400/600') center/cover no-repeat;
+      color: #fff;
+      padding: 6rem 0;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .about-section {
+      background: linear-gradient(90deg, rgba(13, 110, 253, 0.05), rgba(99, 102, 241, 0.03));
+    }
+
+    .books-section {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(13, 110, 253, 0.02));
+    }
+
+    .payment-section {
+      background: linear-gradient(90deg, rgba(13, 110, 253, 0.04), rgba(16, 185, 129, 0.02));
+    }
+
+    .contact-section {
+      background: linear-gradient(180deg, rgba(10, 10, 10, 0.02), rgba(255, 255, 255, 0.01));
+    }
+
+    .card-book {
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 6px 18px var(--soft);
+    }
+
+    .card-book img {
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .btn-buy,
+    .btn-return {
+      border-radius: 50px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      background: #041227;
+      color: #d9e7ff;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 576px) {
+      header.hero {
+        padding: 3rem 0
+      }
+
+      .card-book img {
+        height: 220px
+      }
+    }
+
+
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            color: green;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid red;
+            border-top: 6px solid blue;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+
+        }
+
+        @keyframes spin {
+            0%{transform: rotate(0deg);}
+            100%{transform: rotate(360deg);}
+        }
+
+        #main-content {
+            display: none;
+            text-align: center;
+            padding: 70px;
+        }
+    </style>
+  </style>
+
+</head>
+
+
+<body><!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">MyLibrary</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#books">Book Store</a></li>
+          <li class="nav-item"><a class="nav-link" href="#payment">Payment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <header id="home" class="hero text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Welcome to MyLibrary — India’s friendly library</h1>
+      <p class="lead mt-3">Search. Buy. Return. Read. Join our community of readers and learners.</p>
+      <div class="d-flex justify-content-center gap-2 mt-4">
+        <a href="#books" class="btn btn-primary btn-lg">Browse Books</a>
+        <a href="#contact" class="btn btn-outline-light btn-lg">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    </div>
+
+  <!-- ABOUT (Education details) -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4">
+          <h2>About — शिक्षा के बारे में</h2>
+          <p>हमारी लाइब्रेरी का उद्देश्य स्कूल और कॉलेज के विद्यार्थियों तथा सामान्य पाठकों के लिए उच्च-गुणवत्ता वाली
+            शैक्षणिक सामग्री और साहित्य उपलब्ध कराना है। यहाँ आप पाठ्य-पुस्तकें, प्रतियोगी परीक्षाओं की पुस्तकें,
+            साहित्यिक कृतियाँ और संदर्भ पुस्तकें पा सकते हैं।</p>
+          <ul>
+            <li>कक्षा 1 से 12 तक के पाठ्य-पुस्तक</li>
+            <li>कॉलेज-स्तर के संदर्भ और प्रयोगशाला गाइड</li>
+            <li>प्रैक्टिस सेट, प्रश्न-पत्र संग्रह और शॉर्ट नोट्स</li>
+          </ul>
+          <p>हम छात्रों को पढ़ने और सीखने के लिए किफायती विकल्प देते हैं — खरीदने के साथ-साथ आसान रिटर्न (वापसी) नीतियाँ
+            भी उपलब्ध हैं।</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm">
+            <iframe width="670" height="377" src="https://www.youtube.com/embed/oQVlyrQEwmY" title="शिक्षा क्यों ज़रूरी है | Avadh Ojha Sir | Ojha Sir Motivation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin>" allowfullscreen></iframe>" title="Library intro" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section id="books" class="books-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Book Store — भारतीय किताबें</h2>
+        <div>
+          <input class="form-control" id="searchBox" placeholder="Search by title or author" style="min-width:220px;">
+        </div>
+      </div>
+
+      <div class="row g-4" id="bookList">
+        <!-- Ten book cards -->
+
+        <!-- Book template repeated with different seeds -->
+        <script>
+          const books = [
+            { id: 1, title: 'suresh ki kittab', author: 'ravindranath tagore', price: 149, seed: 'book1' },
+            { id: 2, title: 'भारत का इतिहास', author: 'पंडित आर के', price: 299, seed: 'book2' },
+            { id: 3, title: 'जीवन विज्ञान', author: 'डॉ. सीमा', price: 249, seed: 'book3' },
+            { id: 4, title: 'मैथ टेक्निक', author: 'अजय शर्मा', price: 199, seed: 'book4' },
+            { id: 5, title: 'इकोनॉमिक्स सरल', author: 'रुचि गुप्ता', price: 279, seed: 'book5' },
+            { id: 6, title: 'हिन्दी साहित्य', author: 'महर्षि', price: 219, seed: 'book6' },
+            { id: 7, title: 'प्रोग्रामिंग बुनियादी', author: 'नीतीश वर्मा', price: 399, seed: 'book7' },
+            { id: 8, title: 'रसायन विज्ञान', author: 'डॉ. मोहित', price: 189, seed: 'book8' },
+            { id: 9, title: 'रिलेशनशिप स्किल्स', author: 'स्नेहा', price: 159, seed: 'book9' },
+            { id: 10, title: 'प्रेरक कथाएँ', author: 'अनिता पाठक', price: 129, seed: 'book10' }
+          ];
+
+          function renderBooks(list) {
+            const container = document.getElementById('bookList');
+            container.innerHTML = '';
+            list.forEach(b => {
+              const col = document.createElement('div'); col.className = 'col-12 col-sm-6 col-md-4 col-lg-3';
+              col.innerHTML = `
+              <div class="card card-book h-100">
+                <img src="https://picsum.photos/seed/${b.seed}/400/520" class="card-img-top" alt="${b.title}">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">${b.title}</h5>
+                  <p class="card-text mb-1">${b.author}</p>
+                  <p class="fw-bold mt-auto">₹ ${b.price}</p>
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-primary btn-buy" data-id="${b.id}">Buy</button>
+                    <button class="btn btn-outline-secondary btn-return" data-id="${b.id}">Return</button>
+                  </div>
+                </div>
+              </div>
+            `;
+              container.appendChild(col);
+            });
+
+            // add listeners
+            document.querySelectorAll('.btn-buy').forEach(btn => btn.addEventListener('click', openBuy));
+            document.querySelectorAll('.btn-return').forEach(btn => btn.addEventListener('click', openReturn));
+          }
+
+          function openBuy(e) {
+            const id = +e.currentTarget.dataset.id;
+            const b = books.find(x => x.id === id);
+            document.getElementById('modalTitle').innerText = 'Buy — ' + b.title;
+            document.getElementById('modalBody').innerHTML = `
+            <p><strong>Author:</strong> ${b.author}</p>
+            <p><strong>Price:</strong> ₹ ${b.price}</p>
+            <label>Quantity</label>
+            <input class='form-control' id='buyQty' type='number' value='1' min='1'>
+          `;
+            const buyBtn = document.getElementById('modalAction');
+            buyBtn.innerText = 'Proceed to Payment';
+            buyBtn.onclick = () => {
+              const qty = +document.getElementById('buyQty').value || 1;
+              const total = b.price * qty;
+              // fill payment section
+              window.location.hash = '#payment';
+              document.getElementById('payFor').innerText = `Paying for: ${b.title} — ₹${total}`;
+              document.getElementById('amount').value = total;
+              // close modal
+              const modal = bootstrap.Modal.getInstance(document.getElementById('bookModal'));
+              modal.hide();
+            };
+            const modal = new bootstrap.Modal(document.getElementById('bookModal'));
+            modal.show();
+          }
+
+          function openReturn(e) {
+            const id = +e.currentTarget.dataset.id;
+            const b = books.find(x => x.id === id);
+            document.getElementById('modalTitle').innerText = 'Return — ' + b.title;
+            document.getElementById('modalBody').innerHTML = `
+            <p>आप <strong>${b.title}</strong> वापस करना चाहते हैं। कृपया नीचे कारण बताइए और रिटर्न पॉलिसी पढ़ लें।</p>
+            <label>Reason for return</label>
+            <textarea class='form-control' id='returnReason'></textarea>
+          `;
+            const buyBtn = document.getElementById('modalAction');
+            buyBtn.innerText = 'Submit Return Request';
+            buyBtn.onclick = () => {
+              alert('Return request submitted for ' + b.title + '. हमारे प्रतिनिधि जल्दी संपर्क करेंगे।');
+              bootstrap.Modal.getInstance(document.getElementById('bookModal')).hide();
+            };
+            new bootstrap.Modal(document.getElementById('bookModal')).show();
+          }
+
+          document.addEventListener('DOMContentLoaded', () => {
+            renderBooks(books);
+            document.getElementById('searchBox').addEventListener('input', (e) => {
+              const q = e.target.value.toLowerCase();
+              renderBooks(books.filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)));
+            });
+          });
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL for Buy/Return -->
+  <div class="modal fade" id="bookModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Action</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBody">...</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button id="modalAction" type="button" class="btn btn-primary">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT (QR) -->
+  <section id="payment" class="payment-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4">
+          <h3>Book Payment</h3>
+          <p id="payFor">Select a book to pay</p>
+          <form id="paymentForm" onsubmit="event.preventDefault(); alert('Payment confirmed. Thank you!');">
+            <div class="mb-3">
+              <label>Amount (₹)</label>
+              <input id="amount" class="form-control" type="number" value="0" min="0">
+            </div>
+            <div class="mb-3">
+              <label>Payment method</label>
+              <select class="form-select">
+                <option>UPI / QR</option>
+                <option>Card</option>
+                <option>Netbanking</option>
+              </select>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+              <div>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MyLibraryPayment" alt="qr"
+                  class="img-fluid rounded-2 shadow-sm">
+              </div>
+              <div>
+                <p class="mb-1">Scan the QR code to pay quickly using any UPI app.</p>
+                <button class="btn btn-success" type="submit">I have paid</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3 shadow-sm">
+            <h5>Payment Tips</h5>
+            <ul>
+              <li>UPI QR scanning preferred for quick payments.</li>
+              <li>Payment confirmation के बाद आपकी रसीद ईमेल/WhatsApp पर भेजी जाएगी (यह एक डेमो वेबसाइट है)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + MAP -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h3>Contact Us</h3>
+          <form onsubmit="event.preventDefault(); alert('Message sent — we will contact you soon.');">
+            <div class="mb-3">
+              <label>Name</label>
+              <input class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label>Email</label>
+              <input class="form-control" type="email" required>
+            </div>
+            <div class="mb-3">
+              <label>Message</label>
+              <textarea class="form-control" rows="4" required></textarea>
+            </div>
+            <button class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <h3>Find us</h3>
+          <div class="ratio ratio-16x9 rounded">
+            <!-- Example: embed New Delhi location. Replace with your library location if desired -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8396693219!2d77.06889948304069!3d28.52728025736639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b7b0c6f8b3b%3A0x6d0e3d3a3a0a2db1!2sNew%20Delhi%2C%20Delhi%2C%20India!5e0!3m2!1sen!2sin!4v1694313600000"
+              style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+          <p class="mt-2">Address: Example Library, Connaught Place, New Delhi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div>
+        <strong>MyLibrary</strong>
+        <div>© <span id="year"></span> — All rights reserved</div>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <a href="#" class="text-decoration-none text-light me-3">Privacy</a>
+        <a href="#" class="text-decoration-none text-light">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+  </script>
+
+<script>
+        setTimeout(function(){
+            document.getElementById("preloader").style.display="none";
+            document.getElementById("main-content").style.display="block";
+        },1000)     //ms = 1 second
+    </script>
+</body>
+
+
+</html>
